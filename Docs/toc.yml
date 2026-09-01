@@ -1,0 +1,31 @@
+# This is an automatically generated file
+- name: .NET and Redis on Azure Container Apps
+  href: redis.md
+- name: Ado
+  href: ado.md
+- name: Arm
+  href: arm.md
+- name: Bicep
+  href: bicep.md
+- name: Blazor
+  href: blazor.md
+- name: Cheat Sheet
+  href: cheat-sheet.md
+- name: Console
+  href: console.md
+- name: DocFX
+  href: docfx.md
+- name: Docker
+  href: docker.md
+- name: Docker compose
+  href: docker-compose.md
+- name: Entity Framework
+  href: ef.md
+- name: Identity
+  href: identity.md
+- name: SSL
+  href: ssl.md
+- name: Testing
+  href: testing.md
+- name: Winodws
+  href: windows.md

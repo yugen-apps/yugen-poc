@@ -1,0 +1,9 @@
+services:
+  poc-identity-blazor:
+    labels:
+      com.microsoft.visual-studio.project-name: "Poc.Identity.Blazor"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__MsSql=Server=mssql-container;User ID=sa;Password=Password@12345#;Encrypt=True;Trust Server Certificate=True;Connection Timeout=10;
+    ports:
+      - "9999:8443"

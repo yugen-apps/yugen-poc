@@ -1,0 +1,12 @@
+﻿@page "/StateContainer"
+@implements IDisposable
+
+<PageTitle>Home</PageTitle>
+
+<MudText>@RendererInfo.Name</MudText>
+
+<MudText>SavedState: @_stateContainer.SavedState</MudText>
+
+<MudButton OnClick="ChangePropertyValue">
+    Change
+</MudButton>

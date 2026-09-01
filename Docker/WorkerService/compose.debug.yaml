@@ -1,0 +1,52 @@
+services:
+  poc-workerservice:
+    # [HOST[:PORT]]
+    # REGISTRY/NAMESPACE/REPOSITORY[:TAG]
+    image: ghcr.io/yugen-apps/poc-workerservice:latest
+    # image: poc-workerservice:latest
+    container_name: poc-workerservice
+    entrypoint: ["dotnet", "Poc.WorkerService.dll"]
+    # entrypoint: ["/bin/bash"] 
+    build:
+      context: ../../
+      dockerfile: ./Docker/Dockerfile
+      args:
+        - PROJECT_DIR=./Src/WorkerService
+        - PROJECT_NAME=Poc.WorkerService
+      tags:
+        - ghcr.io/yugen-apps/poc-workerservice:latest
+        - ghcr.io/yugen-apps/poc-workerservice:${VERSION:-latest}
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - DOTNET_ENVIRONMENT=Development
+      # - ASPNETCORE_HTTP_PORTS=8080
+      - ASPNETCORE_HTTPS_PORTS=8443
+      # - ASPNETCORE_Kestrel__Certificates__Default__Password=Password@12345#
+      # - ASPNETCORE_Kestrel__Certificates__Default__Path=/home/app/.aspnet/https/localhost.pfx
+      - ConnectionStrings__MsSql=Server=poc-docker-sql;User ID=sa;Password=Password@12345#;Encrypt=True;Trust Server Certificate=True;Connection Timeout=10;
+      - MyVar1=MyVar11
+      - MyVar2__MyVar2=MyVar22
+      - MyVar3:MyVar3=MyVar33
+    ports:
+      # - "9999:8080"
+      - "9999:8443"
+    volumes:
+      - ${APPDATA}/microsoft/UserSecrets/:/home/app/.microsoft/usersecrets # bind mount
+      - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro # bind mount, read-only
+    # - ../.volumes/data:/data # bind mount
+
+  # poc-identity-mssql:
+  #   container_name: poc-identity-mssql
+  #   hostname: poc-identity-mssql
+  #   image: mcr.microsoft.com/mssql/server:2025-latest
+  #   ports:
+  #     - "1433:1433"
+  #   networks:
+  #     - poc-identity-network
+#     volumes:
+#       - mssqlsystem:/var/opt/mssql # named volume
+#       - mssqluser:/var/opt/sqlserver # named volume
+
+# volumes:
+#   mssqlsystem:
+#   mssqluser:

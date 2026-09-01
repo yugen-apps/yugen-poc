@@ -1,0 +1,41 @@
+name: poc-identity
+
+services:
+  poc-identity-blazor:
+    image: poc-identity-blazor
+    container_name: poc-identity-blazor
+    build:
+      context: ../../
+      dockerfile: ./Docker/Dockerfile
+      args:
+        - PROJECT_DIR=./Src/Identity
+        - PROJECT_NAME=Poc.Identity.Blazor
+    depends_on:
+      - poc-identity-mssql
+    environment:
+      - ASPNETCORE_HTTPS_PORTS=8443
+    networks:
+      - poc-identity-network
+
+  poc-identity-mssql:
+    container_name: poc-identity-mssql
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+    networks:
+      - poc-identity-network
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssqlsystem:/var/opt/mssql
+      - mssqluser:/var/opt/sqlserver
+
+networks:
+  poc-identity-network:
+    name: poc-identity-network
+    driver: bridge
+
+volumes:
+  mssqlsystem:
+  mssqluser:

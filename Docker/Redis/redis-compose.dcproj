@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" Sdk="Microsoft.Docker.Sdk">
+	<PropertyGroup Label="Globals">
+		<ProjectVersion>2.1</ProjectVersion>
+		<DockerTargetOS>Linux</DockerTargetOS>
+		<ProjectGuid>5c44355b-9c1d-4940-b141-c72e81289ccf</ProjectGuid>
+		<DockerLaunchAction>LaunchBrowser</DockerLaunchAction>
+		<DockerServiceUrl>{Scheme}://localhost:{ServicePort}/swagger</DockerServiceUrl>
+		<DockerServiceName>poc-redis-dev</DockerServiceName>
+		<DockerComposeBaseFilePath>compose</DockerComposeBaseFilePath>
+		<AdditionalComposeFilePaths>compose.vs.yml</AdditionalComposeFilePaths>
+	</PropertyGroup>
+	<ItemGroup>
+		<None Include="compose.yaml" />
+		<None Include="compose.override.yml">
+			<DependentUpon>compose.yml</DependentUpon>
+		</None>
+	</ItemGroup>
+</Project>
