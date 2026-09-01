@@ -1,0 +1,8 @@
+name: mssql
+
+services:
+  mssql_db:
+    # command: sh -c 'chmod +x ./entrypoint.sh; ./entrypoint.sh & /opt/mssql/bin/sqlservr;'
+    volumes:
+      - ./config/entrypoint.sh:/usr/src/app/entrypoint.sh
+      - ./config/init.sql:/usr/src/app/init.sql

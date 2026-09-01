@@ -1,0 +1,27 @@
+name: mssql
+
+services:
+  mssql_db:
+    container_name: mssql-container
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "Password@12345#"
+    volumes:
+      - mssqlsystem:/var/opt/mssql
+      - mssqluser:/var/opt/sqlserver
+    working_dir: /usr/src/app
+    ports:
+      - "1433:1433"
+    networks:
+      - env_net
+    restart: unless-stopped
+
+networks:
+  env_net:
+    driver: bridge
+
+volumes:
+  mssqlsystem:
+  mssqluser:

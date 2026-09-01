@@ -1,0 +1,15 @@
+﻿@attribute [Authorize(Policy = (PermissionsConstants.ToDo.All))]
+@attribute [Route(RouteConstants.ToDo.All)]
+
+@using Microsoft.AspNetCore.Authorization
+
+<PageTitle>AllToDos</PageTitle>
+
+<MudText Typo="Typo.h3" GutterBottom="true">AllToDos</MudText>
+
+@foreach (var toDo in allToDosDto)
+{
+    <MudText Typo="Typo.body1" Class="mb-4">
+        - @toDo.Id ( @toDo.Title ) / @toDo.TenantId
+    </MudText>
+}

@@ -1,0 +1,111 @@
+﻿@using Yugen.Common.Identity.Blazor.Features.Navigation
+@implements IDisposable
+
+<MudPaper Class="ma-2 pa-2 mud-theme-primary"
+          Elevation="1">
+    <MudStack AlignItems="AlignItems.Center"
+              Row="true"
+              Spacing="3">
+        @if (UserProfile is null)
+        {
+            <MudProgressCircular Size="Size.Small"
+                                 Color="Color.Default"
+                                 Indeterminate="true" />
+            <MudStack Justify="Justify.Center"
+                      Spacing="0"
+                      Style="flex: 1;">
+                <MudSkeleton Width="100px" Height="16px" />
+                <MudSkeleton Width="120px" Height="14px" />
+            </MudStack>
+        }
+        else
+        {
+            <MudAvatar>
+                @if (string.IsNullOrEmpty(UserProfile.Avatar))
+                {
+                    <MudIcon Icon="@Icons.Custom.Brands.MudBlazor" />
+                }
+                else
+                {
+                    <MudImage Src="@UserProfile.Avatar"
+                              Alt="@UserProfile.UserName" /> @* DisplayName *@
+                }
+            </MudAvatar>
+            
+            <MudStack Justify="Justify.SpaceBetween"
+                      Spacing="0"
+                      Style="flex: 1; min-width: 0;">
+                <MudText Typo="Typo.body2">
+                    @UserProfile.UserName @* DisplayName *@
+                </MudText>
+                <MudText Typo="Typo.caption">
+                    @UserProfile.Roles.FirstOrDefault()?.Name
+                </MudText>
+            </MudStack>
+        }
+        
+        <MudMenu AnchorOrigin="Origin.TopRight"
+                 TransformOrigin="Origin.BottomRight"
+                 LockScroll="true">
+            <ActivatorContent>
+                <MudIconButton Class="studio-user-more"
+                               Icon="@Icons.Material.Filled.MoreVert"
+                               Size="Size.Small"
+                               OnClick="@context.ToggleAsync" />
+            </ActivatorContent>
+            <ChildContent>
+                <MudStack Row="true"
+                          Spacing="2"
+                          Class="px-4 pt-2"
+                          AlignItems="AlignItems.Center">
+                    <MudAvatar>
+                        @if (string.IsNullOrEmpty(UserProfile?.Avatar))
+                        {
+                            <MudIcon Icon="@Icons.Custom.Brands.MudBlazor" />
+                        }
+                        else
+                        {
+                            <MudImage Src="@UserProfile.Avatar"
+                                      Alt="@UserProfile.UserName" /> @* DisplayName *@
+                        }
+                    </MudAvatar>
+
+                    <MudStack Justify="Justify.SpaceBetween"
+                              Spacing="0"
+                              Style="flex: 1; min-width: 0;">
+                        <MudText Typo="Typo.body2"
+                                 Style="font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                            @UserProfile?.UserName @* DisplayName *@
+                        </MudText>
+                        <MudText Typo="Typo.caption"
+                                 Class="mud-secondary-text"
+                                 Style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                            @UserProfile.Roles.FirstOrDefault()?.Name
+                        </MudText>
+                    </MudStack>
+                </MudStack>
+                <MudDivider Class="mt-2" />
+
+                <MudMenuItem Href="@AccountRouteConstants.Manage.Base"
+                             Icon="@Icons.Material.Filled.Person"
+                             Label="Profile" />
+
+                <MudDivider />
+                <MudPaper Class="ma-2">
+                    <form action="@AccountRouteConstants.Logout" method="post">
+                        <AntiforgeryToken />
+                        <input type="hidden" name="ReturnUrl" value="@AccountRouteConstants.Login" /> @* value="@currentUrl" *@
+                        <MudButton Color="Color.Primary"
+                                   ButtonType="ButtonType.Submit"
+                                   FullWidth="true"
+                                   StartIcon="@Icons.Material.Filled.Logout"
+                                   Variant="Variant.Outlined"
+                                   Size="Size.Small">
+                            Logout
+                        </MudButton>
+                    </form>
+                </MudPaper>
+            </ChildContent>
+        </MudMenu>
+    </MudStack>
+</MudPaper>
