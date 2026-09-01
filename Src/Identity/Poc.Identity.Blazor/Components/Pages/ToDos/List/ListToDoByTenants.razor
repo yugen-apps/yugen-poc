@@ -1,0 +1,42 @@
+﻿@attribute [Authorize(Policy = (PermissionsConstants.ToDo.ListByTenants))]
+@attribute [Route(RouteConstants.ToDo.ListByTenants)]
+
+@using Microsoft.AspNetCore.Authorization
+@using Poc.Identity.Application.Features.ToDos.DTOs
+
+<PageTitle>ToDos ByTenants</PageTitle>
+
+<MudDataGrid @ref="_dataGrid"
+             T="ToDoDto"
+             Filterable="false"
+             ServerData="ServerReload">
+    <ToolBarContent>
+        <MudText Typo="Typo.h6">ToDos ByTenants</MudText>
+        <MudSpacer />
+        <MudTextField T="string"
+                      Adornment="Adornment.Start"
+                      AdornmentIcon="@Icons.Material.Filled.Search"
+                      Placeholder="Search"
+                      ValueChanged="@(s => OnSearch(s))" />
+    </ToolBarContent>
+    <Columns>
+        <PropertyColumn Property="x => x.Id"
+                        Title="Id" />
+        <PropertyColumn Property="x => x.Title" />
+        <PropertyColumn Property="x => x.TenantId" />
+        <TemplateColumn>
+            <CellTemplate>
+                <MudStack Justify="Justify.FlexEnd"
+                          Row="true">
+                    <MudIconButton Icon="@Icons.Material.Outlined.Edit"
+                                   Size="@Size.Small" />
+                    <MudIconButton Icon="@Icons.Material.Outlined.Delete"
+                                   Size="@Size.Small" />
+                </MudStack>
+            </CellTemplate>
+        </TemplateColumn>
+    </Columns>
+    <PagerContent>
+        <MudDataGridPager T="ToDoDto" />
+    </PagerContent>
+</MudDataGrid>

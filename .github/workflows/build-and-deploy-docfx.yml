@@ -1,0 +1,16 @@
+on:
+  workflow_call:
+    inputs:
+      docfx_file:
+        required: true
+        type: string
+
+jobs:
+  build_stage:
+    uses: yugen-apps/yugen-templates/.github/workflows/build-docfx.yml@main
+    with:
+      docfx_file: "${{ inputs.docfx_file }}"
+
+  build_web_app_stage:    
+    uses: yugen-apps/yugen-templates/.github/workflows/deploy-github-page.yml@main
+    needs: [ build_stage ]

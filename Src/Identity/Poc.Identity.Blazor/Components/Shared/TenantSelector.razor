@@ -1,0 +1,84 @@
+﻿@implements IDisposable
+
+<MudStack Class="flex-grow-1"
+          Row="true"
+          AlignItems="AlignItems.Center"
+          Spacing="2"
+          Justify="Justify.SpaceBetween">
+    
+    <MudAvatar>
+        <MudIcon Icon="@Icons.Custom.Brands.MudBlazor" />
+    </MudAvatar>
+
+    <MudMenu AnchorOrigin="Origin.TopRight"
+             TransformOrigin="Origin.BottomRight"
+             LockScroll="true"
+             Class="flex-grow-1">
+        <ActivatorContent>
+            <MudStack Row="true"
+                      AlignItems="AlignItems.Center"
+                      Justify="Justify.SpaceBetween"
+                      Class="flex-grow-1">
+                <MudStack Spacing="0">
+                    <MudText Typo="Typo.h6">
+                        AppName
+                    </MudText>
+                    <MudText Typo="Typo.subtitle2"
+                             Class="mud-secondary-text"
+                             Style="margin-top:-4px;">
+                        @(UserProfile?.Tenant?.Name ?? "No Organization")
+                    </MudText>
+                </MudStack>
+                <MudIconButton Icon="@Icons.Material.Outlined.KeyboardDoubleArrowDown"
+                               Size="Size.Small" Class="mr-4"
+                               OnClick="@context.ToggleAsync" />
+            </MudStack>
+        </ActivatorContent>
+        <ChildContent>
+            <MudPaper Elevation="0">
+                @if (UserProfile is not null)
+                {
+                    <MudPaper Class="mx-4 my-2"
+                              Elevation="0">
+                        <MudText Typo="Typo.body2"
+                                 Class="mud-secondary-text">
+                            Switch Organization
+                        </MudText>
+                    </MudPaper>
+                    <MudDivider Class="my-2" />
+                }
+
+                @if (AvailableTenants != null)
+                {
+                    if (AvailableTenants.Count == 0)
+                    {
+                        <MudMenuItem Disabled="true"
+                                     Label="No available organization" />
+                    }
+                    @foreach (var tenant in AvailableTenants)
+                    {
+                        @if (tenant.Id == UserProfile?.Tenant?.Id)
+                        {
+                            <MudMenuItem Disabled="@(_isSwitching)"
+                                         Icon="@Icons.Material.Filled.Check"
+                                         IconColor="Color.Primary"
+                                         Label="@tenant.Name"
+                                         OnClick="() => SwitchToTenant(tenant.Id)" />
+                        }
+                        else
+                        {
+                            <MudMenuItem Disabled="@(_isSwitching)"
+                                         Label="@tenant.Name"
+                                         OnClick="() => SwitchToTenant(tenant.Id)" />
+                        }
+                    }
+                }
+                else
+                {
+                    <MudMenuItem Disabled="true"
+                                 Label="Loading organizations.." />
+                }
+            </MudPaper>
+        </ChildContent>
+    </MudMenu>
+</MudStack>

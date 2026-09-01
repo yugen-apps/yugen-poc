@@ -1,0 +1,44 @@
+﻿@attribute [Authorize(Policy = (PermissionsConstants.ToDo.Edit))]
+@attribute [Route(RouteConstants.ToDo.Edit)]
+
+@using Microsoft.AspNetCore.Authorization
+@using Poc.Identity.Domain.Constants
+@using Yugen.Common.Core.Helpers
+
+<PageTitle>Edit ToDo</PageTitle>
+
+<EditForm Model="@_modelForm"
+          OnValidSubmit="OnValidSubmit">
+    <DataAnnotationsValidator />
+    <MudGrid>
+        <MudItem xs="12">
+            <MudTextField @bind-Value="_modelForm.TenantId"
+                          Label="@(PropertyHelpers.GetPropertyDisplayName<EditToDoForm>(nameof(_modelForm.TenantId)))"
+                          ReadOnly="true"/>
+        </MudItem>
+        <MudItem xs="12">
+            <MudTextField @bind-Value="_modelForm.Id"
+                          Label="@(PropertyHelpers.GetPropertyDisplayName<EditToDoForm>(nameof(_modelForm.Id)))"
+                          ReadOnly="true" />
+        </MudItem>
+        <MudItem xs="12">
+            <MudTextField @bind-Value="_modelForm.Title"
+                          Label="@(PropertyHelpers.GetPropertyDisplayName<EditToDoForm>(nameof(_modelForm.Title)))"
+                          Placeholder="@(PropertyHelpers.GetPropertyDisplayDescription<EditToDoForm>(nameof(_modelForm.Title)))" />
+        </MudItem>
+        <MudItem xs="3">
+            <MudButton Variant="Variant.Outlined"
+                       Color="Color.Default"
+                       OnClick="OnCancel">
+                @StringConstants.Cancel
+            </MudButton>
+        </MudItem>
+        <MudItem xs="3">
+            <MudButton ButtonType="ButtonType.Submit"
+                       Variant="Variant.Filled"
+                       Color="Color.Primary">
+                @StringConstants.Save
+            </MudButton>
+        </MudItem>
+    </MudGrid>
+</EditForm>

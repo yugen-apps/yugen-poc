@@ -1,0 +1,43 @@
+﻿@using Microsoft.AspNetCore.Authorization
+@using Yugen.Common.Identity.Core.Features.Users.DTOs
+@attribute [Authorize(Policy = (PermissionsConstants.Admin.Users))]
+@attribute [Route(RouteConstants.Admin.Users)]
+
+<PageTitle>Users</PageTitle>
+
+<MudDataGrid @ref="_dataGrid"
+             T="UserDto"
+             Filterable="false"
+             ServerData="ServerReload">
+    <ToolBarContent>
+        <MudText Typo="Typo.h6">Users</MudText>
+        <MudSpacer />
+        <MudTextField T="string"
+                      Adornment="Adornment.Start"
+                      AdornmentIcon="@Icons.Material.Filled.Search"
+                      Placeholder="Search"
+                      ValueChanged="@(s => OnSearch(s))" />
+    </ToolBarContent>
+    <Columns>
+        <PropertyColumn Property="x => x.Id"
+                        Title="Id" />
+        <PropertyColumn Property="x => x.Email" />
+        <PropertyColumn Property="x => x.UserName" />
+        <PropertyColumn Property="x => string.Join(',', x.AvailableTenants.Select(x => x.Name))" />
+        <PropertyColumn Property="x => string.Join(',', x.Roles.Select(x => x.Name))" />
+        <TemplateColumn>
+            <CellTemplate>
+                <MudStack Justify="Justify.FlexEnd"
+                          Row="true">
+                    <MudIconButton Icon="@Icons.Material.Outlined.Edit"
+                                   Size="@Size.Small" />
+                    <MudIconButton Icon="@Icons.Material.Outlined.Delete"
+                                   Size="@Size.Small" />
+                </MudStack>
+            </CellTemplate>
+        </TemplateColumn>
+    </Columns>
+    <PagerContent>
+        <MudDataGridPager T="UserDto" />
+    </PagerContent>
+</MudDataGrid>
