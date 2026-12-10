@@ -14,4 +14,6 @@ public class ToDo : BaseEntity
 
     public Guid? TenantId { get; set; }
     public Tenant? Tenant { get; set; }
+
+    public ApplicationUser? DeletedBy { get; set; }
 }

@@ -9,6 +9,8 @@ namespace Poc.Identity.Application.Features.ToDos.Mappers;
 public static partial class ToDoMapper
 {
     [MapperIgnoreSource(nameof(ToDo.Tenant))]
+    [MapperIgnoreSource(nameof(ToDo.DeletedBy))]
+    [MapperIgnoreSource(nameof(ToDo.DeletedById))]
     public static partial ToDoDto ToToDoDto(this ToDo toDo);
 
     public static partial IQueryable<ToDoDto> ToToDosDto(this IQueryable<ToDo> toDo);

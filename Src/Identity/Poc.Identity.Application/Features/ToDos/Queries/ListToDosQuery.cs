@@ -28,7 +28,8 @@ public sealed class ListToDosQueryHandler : IQueryHandler<ListToDosQuery, List<T
 
         var tenantsDto = await ToDoMapper.ToToDosDto(dbContext
                 .Set<ToDo>()
-                .AsNoTracking())
+                .AsNoTracking()
+                .IgnoreQueryFilters())
             .ToListAsync(cancellationToken);
 
         return Result.Success(tenantsDto);

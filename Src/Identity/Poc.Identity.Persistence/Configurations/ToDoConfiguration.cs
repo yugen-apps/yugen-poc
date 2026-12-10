@@ -9,6 +9,11 @@ public class ToDoConfiguration : IEntityTypeConfiguration<ToDo>
     public void Configure(EntityTypeBuilder<ToDo> builder)
     {
         builder.Navigation(e => e.Tenant)
-               .AutoInclude();
+            .AutoInclude();
+
+        builder.HasOne(e => e.DeletedBy)
+            .WithMany()
+            .HasForeignKey(e => e.DeletedById)
+            .OnDelete(DeleteBehavior.NoAction);
     }
 }

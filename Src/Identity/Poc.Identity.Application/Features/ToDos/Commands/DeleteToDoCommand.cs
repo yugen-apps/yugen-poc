@@ -1,10 +1,11 @@
+using Poc.Identity.Application.Features.ToDos.DTOs;
+using Poc.Identity.Domain.Entities;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using Poc.Identity.Domain.Entities;
+using Yugen.Common.Core.Models;
 using Yugen.Common.Persistence;
 using Yugen.Common.Persistence.Cqrs;
-using Yugen.Common.Core.Models;
 
 namespace Poc.Identity.Application.Features.ToDos.Commands;
 
@@ -24,8 +25,17 @@ public sealed class DeleteToDoCommandHandler : ICommandHandler<DeleteToDoCommand
     {
         await using var dbContext = await _dbContextFactory.CreateAsync(cancellationToken);
 
-        var result = await dbContext
-            .DeleteAsync<ToDo>(command.Id);
+        var toDo = await dbContext
+            .GetBydIdAsync<ToDo>(command.Id);
+
+        if (toDo is null)
+        {
+            return Result.Failure<ToDoDto>("Error");
+        }
+
+        dbContext.DeleteAsync<ToDo>(toDo);
+
+        var result = await dbContext.SaveChangesAsync(cancellationToken);
 
         return result == 0 ?
             Result.Failure("Error") :

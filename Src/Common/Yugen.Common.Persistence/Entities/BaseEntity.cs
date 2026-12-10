@@ -16,8 +16,8 @@ public abstract class BaseEntity : IEquatable<BaseEntity>
     //public string? CreatedById { get; set; }
     //public DateTime? ModifiedAt { get; set; }
     //public string? ModifiedById { get; set; }
-    //public DateTime? DeletedAt { get; set; }
-    //public string? DeletedById { get; set; }
+    public DateTime? DeletedAt { get; set; }
+    public Guid? DeletedById { get; set; }
 
     public static bool operator ==(BaseEntity? a, BaseEntity? b)
     {
@@ -77,5 +77,4 @@ public abstract class BaseEntity : IEquatable<BaseEntity>
 
     /// <inheritdoc />
     public override int GetHashCode() => Id.GetHashCode() * 41;
-
 }

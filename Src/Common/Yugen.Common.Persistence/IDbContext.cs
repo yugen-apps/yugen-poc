@@ -34,12 +34,16 @@ public interface IDbContext : IAsyncDisposable
     Task<TEntity?> GetBydIdAsync<TEntity>(Guid id)
         where TEntity : BaseEntity;
 
+    EntityEntry<TEntity> DeleteAsync<TEntity>(TEntity entity) 
+        where TEntity : BaseEntity;
+
     /// <summary>
     /// Removes the specified entity from the database.
     /// </summary>
     /// <typeparam name="TEntity">The entity type.</typeparam>
     /// <param name="entity">The entity to be removed from the database.</param>
-    Task<int> DeleteAsync<TEntity>(Guid id) where TEntity : BaseEntity;
+    Task<int> DeleteHardAsync<TEntity>(Guid id) 
+        where TEntity : BaseEntity;
 
     /// <summary>
     /// Saves all of the pending changes in the unit of work.

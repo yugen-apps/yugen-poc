@@ -4,7 +4,7 @@
 
 Go To `Poc.Identity.Blazor` and run
 
-> dotnet ef migrations add InitialCreate --project ..\Poc.Identity.Persistence\
+> dotnet ef migrations add InitialCreate --project ../Poc.Identity.Persistence/
 
 ## Docker SQL
 
@@ -12,3 +12,9 @@ Go To `Poc.Identity.Blazor` and run
 
 CREATE DATABASE [PocIdentity]
 GO
+
+## Questions
+
+- FindAsync or GetBydIdAsync
+- SaveChangesAsync or ExecuteUpdateAsync 
+- SaveChangesAsync or ExecuteDeleteAsync

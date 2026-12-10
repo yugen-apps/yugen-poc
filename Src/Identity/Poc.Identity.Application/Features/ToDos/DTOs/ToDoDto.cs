@@ -13,4 +13,6 @@ public class ToDoDto
     public DateTime CompletedAt { get; set; }
 
     public Guid? TenantId { get; set; }
+
+    public DateTime? DeletedAt { get; set; }
 }

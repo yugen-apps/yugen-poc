@@ -141,7 +141,7 @@ public class ApplicationDbContextInitializer
 
     public async Task SeedToDosAsync(List<Tenant> tenants)
     {
-        if (await _dbContext.Set<ToDo>().AnyAsync())
+        if (await _dbContext.Set<ToDo>().IgnoreQueryFilters().AnyAsync())
         {
             return;
         }

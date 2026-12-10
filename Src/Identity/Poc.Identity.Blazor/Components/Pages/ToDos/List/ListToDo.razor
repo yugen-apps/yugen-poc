@@ -29,6 +29,7 @@
                         Title="Id" />
         <PropertyColumn Property="x => x.Title" />
         <PropertyColumn Property="x => x.TenantId" />
+        <PropertyColumn Property="x => x.DeletedAt" />
         <TemplateColumn>
             <CellTemplate>
                 <MudStack Justify="Justify.FlexEnd"
@@ -39,6 +40,9 @@
                     <MudIconButton Icon="@Icons.Material.Outlined.Delete"
                                    Size="@Size.Small"
                                    OnClick="() => OnDeleteClicked(context.Item.Id)" />
+                    <MudIconButton Icon="@Icons.Material.Outlined.DeleteForever"
+                                   Size="@Size.Small"
+                                   OnClick="() => OnHardDeleteClicked(context.Item.Id)" />
                 </MudStack>
             </CellTemplate>
         </TemplateColumn>

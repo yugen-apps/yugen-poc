@@ -1,4 +1,4 @@
-﻿//using Microsoft.EntityFrameworkCore;
+//using Microsoft.EntityFrameworkCore;
 //using Microsoft.EntityFrameworkCore.ChangeTracking;
 //using Yugen.Common.Persistence;
 //using Yugen.Common.Persistence.Entities;

@@ -13,6 +13,8 @@ services:
     volumes:
       - ${HOME}/.microsoft/usersecrets/:/home/app/.microsoft/usersecrets
       - /mnt/user/appdata/https/:/home/app/.aspnet/https:ro
+#      - ~/.aspnet/https/:/home/app/.aspnet/https:ro
+      - #      - /DATA/.casaos/ssl/:/home/app/.aspnet/https:ro
     
   poc-docker-sql:
     environment:

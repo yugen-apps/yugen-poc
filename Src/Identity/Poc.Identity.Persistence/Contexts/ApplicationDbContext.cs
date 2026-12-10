@@ -4,11 +4,12 @@ using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Poc.Identity.Domain.Entities;
 using System;
 using System.Linq;
-using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 using Yugen.Common.Identity.Domain.Entities;
 using Yugen.Common.Persistence;
 using Yugen.Common.Persistence.Entities;
+using Yugen.Common.Persistence.Extensions;
 
 namespace Poc.Identity.Persistence.Contexts;
 
@@ -47,7 +48,11 @@ public class ApplicationDbContext : IdentityDbContext<
         where TEntity : BaseEntity => Set<TEntity>()
             .AddAsync(entity);
 
-    public Task<int> DeleteAsync<TEntity>(Guid id)
+    public EntityEntry<TEntity> DeleteAsync<TEntity>(TEntity entity)
+        where TEntity : BaseEntity => Set<TEntity>()
+            .Remove(entity);
+
+    public Task<int> DeleteHardAsync<TEntity>(Guid id)
         where TEntity : BaseEntity => Set<TEntity>()
             .Where(x => x.Id == id)
             .ExecuteDeleteAsync();
@@ -67,8 +72,52 @@ public class ApplicationDbContext : IdentityDbContext<
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-        modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
         //ApplicationUserConfiguration.Map(modelBuilder.Entity<ApplicationUser>());
-        //modelBuilder.Entity<BaseEntity>().HasQueryFilter(b => b.DeletedAt == null);
+
+        //modelBuilder.Entity<ToDo>().HasQueryFilter(s => s.DeletedAt == null);
+        modelBuilder.ApplyGlobalFilters<BaseEntity>(s => s.DeletedAt == null);
+    }
+
+    public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        DateTime utcNow = DateTime.UtcNow;
+
+        UpdateBaseEntities(utcNow);
+
+        return await base.SaveChangesAsync(cancellationToken);
+    }
+
+    private void UpdateBaseEntities(DateTime utcNow)
+    {
+        // <IAuditableEntity>
+        foreach (EntityEntry<BaseEntity> entityEntry in ChangeTracker.Entries<BaseEntity>())
+        {
+            switch (entityEntry.State)
+            {
+                //case EntityState.Added:
+                //    entityEntry.Property(nameof(BaseEntity.CreatedOnUtc)).CurrentValue = utcNow;
+                //    break;
+                //case EntityState.Modified:
+                //    entityEntry.Property(nameof(BaseEntity.ModifiedOnUtc)).CurrentValue = utcNow;
+                //    break;
+                //case EntityState.Detached:
+                //    break;
+                //case EntityState.Unchanged:
+                //    break;
+                case EntityState.Deleted:
+                    SetDeletionAuditInfo(entityEntry, null, utcNow);
+                    break;
+            }
+        }
+    }
+
+    // TODO: userId
+    private static void SetDeletionAuditInfo(EntityEntry<BaseEntity> entityEntry, Guid? userId, DateTime now)
+    {
+        entityEntry.Entity.DeletedById = userId;
+        entityEntry.Entity.DeletedAt = now;
+        entityEntry.State = EntityState.Modified;
     }
 }
